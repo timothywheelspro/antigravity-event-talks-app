@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity Resource Hub</title>
+<meta name="claude:search" content="A resource hub for learning Google Antigravity, the agent-first development platform. Visitors follow a six-step codelab path, find downloads and docs, see recent releases, and get links for AI Studio, MCP servers, the Agent Development Kit and deploying without cloud credits. Dark page with cyan accents and an orbit diagram of agents around an orchestrator.">
+<meta name="description" content="Everything you need to learn Google Antigravity and build in the agent-first era. Curated for the Control Your World community.">
+<meta property="og:title" content="Antigravity Resource Hub | By Timothy Wheels">
+<meta property="og:description" content="A curated path through Google Antigravity: downloads, codelabs, what's new, and tools to build and ship.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1117;--panel:#1a1d27;--line:#262935;--ink:#f4f6f7;--dim:#8a949b;--gold:#c9a84c;--gold-dim:#8a6f2e;--mid:#8b8fa8;--red:#ef4a52}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,60px)}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:10px}
+h3{font-size:23px;margin-bottom:6px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+nav{border-bottom:1px solid var(--line);background:var(--bg)}
+nav .wrap{display:flex;gap:22px;align-items:center;padding-block:14px;white-space:nowrap}
+nav b{font-family:"Barlow Condensed";font-size:22px;letter-spacing:.02em;margin-right:auto;flex:none}
+nav b span{color:var(--gold)}
+nav a{color:var(--dim);text-decoration:none;font-weight:500;flex:none}
+nav a:hover{color:var(--ink)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+@media(max-width:899px){nav .wrap{flex-wrap:wrap;gap:6px 18px;padding-block:12px}nav b{flex-basis:100%}}
+
+.hero{background:radial-gradient(ellipse at 75% 40%,#2a2410 0,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:56px 48px}
+.hero p.lede{font-size:19px;color:#cfd5d8;max-width:34em;margin-top:16px}
+.hero h1 span{color:var(--gold)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--gold);color:#0f1117}
+.btn.s{border:1px solid #3a3e4c;color:var(--ink)}
+.btn.s:hover{border-color:var(--gold)}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-block:36px}.hero svg{max-width:520px;margin:0 auto}}
+
+section{padding-block:56px;border-top:1px solid var(--line)}
+section.alt{background:var(--panel)}
+.intro{max-width:46em;color:#cfd5d8;margin-bottom:28px}
+
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:8px 0 24px}
+.way{border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--panel)}
+.way h3{color:var(--gold)}
+.way p{color:#c3cacd;font-size:15.5px;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px}
+.links a{font-weight:600}
+
+.path{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.path li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--bg)}
+.path li::before{content:counter(s);font:700 30px/1 "Barlow Condensed";color:var(--gold);text-align:center;border:1px solid #4a3d1c;border-radius:50%;width:48px;height:48px;display:grid;place-items:center}
+.path h3{margin:0 0 2px}
+.path p{margin:0;color:#c3cacd;font-size:15.5px}
+.path .tag{font:13px "Space Mono",monospace;color:var(--mid)}
+.path a.go{font-weight:600;white-space:nowrap}
+@media(max-width:620px){.path li{grid-template-columns:44px minmax(0,1fr)}.path li::before{width:40px;height:40px;font-size:24px}.path a.go{grid-column:2}}
+
+.news{display:grid;gap:0;border-left:2px solid var(--gold-dim);margin:0 0 20px;padding-left:20px}
+.news div{padding:10px 0}
+.news time{font:13px "Space Mono",monospace;color:var(--mid)}
+.news p{margin:2px 0 0;color:#d6dbde}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--bg);display:flex;flex-direction:column}
+section.alt .card{background:var(--bg)}
+.card p{color:#c3cacd;font-size:15.5px}
+.card .links{margin-top:auto;padding-top:6px}
+.card.mine{border-color:#5a4a22;background:linear-gradient(160deg,#231e10 0,var(--bg) 70%)}
+.card.mine h3{color:#e2c87a}
+.note{font-size:14px;color:var(--dim)}
+
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--dim);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap scroll">
+<b>ANTIGRAVITY <span>HUB</span></b>
+<a href="#start">Start</a>
+<a href="#path">Learning path</a>
+<a href="#new">What's new</a>
+<a href="#build">Build &amp; ship</a>
+<a href="#extend">Extend</a>
+<a href="#worlds">3D worlds</a>
+<a href="#community">Community</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>Learn Google <span>Antigravity</span>. Build in the agent-first era.</h1>
+<p class="lede">You bring the vision and the judgment. The agents bring the syntax. This hub walks you from first install to a deployed app, with official docs, codelabs and tools at every step.</p>
+<div class="cta">
+<a class="btn p" href="#path">Start the learning path</a>
+<a class="btn s" href="https://antigravity.google/download" target="_blank" rel="noopener noreferrer">Download Antigravity</a>
+</div>
+</div>
+<svg viewBox="0 0 600 440" role="img" aria-label="Diagram: you sit at the center as the orchestrator, with agents working in the editor, terminal, browser, CLI, skills and MCP tools around you.">
+<defs>
+<radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9a84c" stop-opacity=".35"/><stop offset="1" stop-color="#c9a84c" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="300" cy="220" r="190" fill="none" stroke="#262935" stroke-width="1.5"/>
+<circle cx="300" cy="220" r="128" fill="none" stroke="#4a3d1c" stroke-width="1.5" stroke-dasharray="4 8"/>
+<circle cx="300" cy="220" r="110" fill="url(#g)"/>
+<g stroke="#c9a84c" stroke-opacity=".45" stroke-width="1.5">
+<line x1="300" y1="220" x2="300" y2="30"/>
+<line x1="300" y1="220" x2="465" y2="125"/>
+<line x1="300" y1="220" x2="465" y2="315"/>
+<line x1="300" y1="220" x2="300" y2="410"/>
+<line x1="300" y1="220" x2="135" y2="315"/>
+<line x1="300" y1="220" x2="135" y2="125"/>
+</g>
+<circle cx="300" cy="220" r="58" fill="#0f1117" stroke="#c9a84c" stroke-width="2.5"/>
+<text x="300" y="214" text-anchor="middle" fill="#f4f6f7" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="24">YOU</text>
+<text x="300" y="238" text-anchor="middle" fill="#c9a84c" font-family="Barlow, sans-serif" font-size="14">orchestrator</text>
+<g font-family="Barlow, sans-serif" font-size="15" fill="#f4f6f7" text-anchor="middle">
+<g><circle cx="300" cy="30" r="24" fill="#1a1d27" stroke="#8b8fa8" stroke-width="2"/><path d="M290 24h20M290 30h14M290 36h18" stroke="#8b8fa8" stroke-width="2"/><text x="370" y="35">Editor</text></g>
+<g><circle cx="465" cy="125" r="24" fill="#1a1d27" stroke="#8b8fa8" stroke-width="2"/><path d="M455 119l8 6-8 6M466 133h10" stroke="#8b8fa8" stroke-width="2" fill="none"/><text x="535" y="130">Terminal</text></g>
+<g><circle cx="465" cy="315" r="24" fill="#1a1d27" stroke="#8b8fa8" stroke-width="2"/><circle cx="465" cy="315" r="11" stroke="#8b8fa8" stroke-width="2" fill="none"/><path d="M454 315h22M465 304c-6 7-6 15 0 22M465 304c6 7 6 15 0 22" stroke="#8b8fa8" stroke-width="1.5" fill="none"/><text x="535" y="320">Browser</text></g>
+<g><circle cx="300" cy="410" r="24" fill="#1a1d27" stroke="#c9a84c" stroke-width="2"/><text x="300" y="415" fill="#c9a84c" font-family="Space Mono, monospace" font-size="13">agy</text><text x="368" y="415">CLI</text></g>
+<g><circle cx="135" cy="315" r="24" fill="#1a1d27" stroke="#8b8fa8" stroke-width="2"/><path d="M135 302l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#8b8fa8"/><text x="65" y="320">Skills</text></g>
+<g><circle cx="135" cy="125" r="24" fill="#1a1d27" stroke="#8b8fa8" stroke-width="2"/><path d="M124 125h8M138 125h8M132 118v14M138 118v14" stroke="#8b8fa8" stroke-width="2.5"/><text x="65" y="130">MCP tools</text></g>
+</g>
+</svg>
+</div></header>
+
+<section id="start"><div class="wrap">
+<h2>Start here: what Antigravity is</h2>
+<p class="intro">Google Antigravity is Google's agent-first development platform, announced November 20, 2025. Its agents plan and carry out multi-step work across your editor, terminal and browser, then show what they did as reviewable artifacts like task lists and screenshots. Your job shifts from typing every line to directing the work and checking it. There are five ways in.</p>
+<div class="ways">
+<div class="way"><h3>App</h3><p>The desktop command center for running several agents at once. macOS, Windows, Linux.</p></div>
+<div class="way"><h3>Web</h3><p>Work from any browser with cloud Remote Agents or Remote Control.</p></div>
+<div class="way"><h3>CLI</h3><p><code>agy</code> in your terminal, for building and for everyday file and data chores.</p></div>
+<div class="way"><h3>IDE</h3><p>The standalone Antigravity IDE, plus extensions for VS Code, JetBrains, Xcode, Zed and more.</p></div>
+<div class="way"><h3>SDK</h3><p>The <code>google-antigravity</code> Python package, for building on the platform yourself.</p></div>
+</div>
+<div class="links">
+<a href="https://antigravity.google/download" target="_blank" rel="noopener noreferrer">Downloads for every platform</a>
+<a href="https://antigravity.google/docs/getting-started" target="_blank" rel="noopener noreferrer">Official getting-started docs</a>
+<a href="https://developers.googleblog.com/build-with-google-antigravity-our-new-agentic-development-platform/" target="_blank" rel="noopener noreferrer">Google's launch announcement</a>
+</div>
+</div></section>
+
+<section id="path" class="alt"><div class="wrap">
+<h2>The learning path</h2>
+<p class="intro">Six free Google codelabs, in the order that builds on itself: install the tool, learn each surface, teach it new skills, connect it to the world, then ship something people can use.</p>
+<ol class="path">
+<li><div><h3>Get started with Google Antigravity</h3><p>Install the App and learn projects, slash commands, the built-in browser, automations, plugins, MCP servers, artifacts and custom skills.</p></div><a class="go" href="https://codelabs.developers.google.com/getting-started-google-antigravity" target="_blank" rel="noopener noreferrer">Open codelab</a></li>
+<li><div><h3>Get started with the Antigravity IDE</h3><p>Tour the editor and agent panel, then set up rules, workflows, MCP servers and skills.</p></div><a class="go" href="https://codelabs.developers.google.com/getting-started-agy-ide" target="_blank" rel="noopener noreferrer">Open codelab</a></li>
+<li><div><h3>Hands-on with the Antigravity CLI</h3><p>Install <code>agy</code>, learn its commands and permission modes, build and document a Flask app, then use it to organize files and pull out data.</p></div><a class="go" href="https://codelabs.developers.google.com/antigravity-cli-hands-on" target="_blank" rel="noopener noreferrer">Open codelab</a></li>
+<li><div><h3>Author your own Antigravity skills</h3><p>Learn how Agent Skills are built, then make a commit-message formatter, a license-header adder, a JSON-to-Pydantic converter and a schema validator.</p></div><a class="go" href="https://codelabs.developers.google.com/getting-started-with-antigravity-skills" target="_blank" rel="noopener noreferrer">Open codelab</a></li>
+<li><div><h3>Command and control with Gemini and MCP</h3><p>Direct the agent to build and deploy a cloud app, using documentation tools and skills to raise the quality of what it writes.</p></div><a class="go" href="https://codelabs.developers.google.com/gemini-mcp-agy" target="_blank" rel="noopener noreferrer">Open codelab</a></li>
+<li><div><h3>Build in AI Studio and deploy to Cloud Run</h3><p>Vibe-code a web app in Google AI Studio, test it, and publish it to Cloud Run so anyone can open it.</p></div><a class="go" href="https://codelabs.developers.google.com/deploy-from-aistudio-to-run" target="_blank" rel="noopener noreferrer">Open codelab</a></li>
+</ol>
+</div></section>
+
+<section id="new"><div class="wrap">
+<h2>What's new</h2>
+<p class="intro">Antigravity ships updates every few days, so the changelog is the page to bookmark. A few recent ones worth knowing:</p>
+<div class="news">
+<div><time>Dec 15, 2026 · App 2.41</time><p>A built-in browser launcher in the Overview panel, manual plan and quota refresh, and new partner plugins in the Marketplace.</p></div>
+<div><time>Dec 8, 2026 · App 2.39</time><p>Conversation forking: branch a finished turn into the current folder or a new Git worktree and try another direction.</p></div>
+<div><time>Nov 18, 2026</time><p>Gemini 4 Neon arrives in Antigravity and works with Orchestrator, so Neon plans while the faster Hydrogen model carries out routine steps.</p></div>
+</div>
+<div class="links">
+<a href="https://antigravity.google/docs/changelog/" target="_blank" rel="noopener noreferrer">Full changelog for App, CLI, SDK and IDE</a>
+<a href="https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/" target="_blank" rel="noopener noreferrer">Gemini 4 Neon in Antigravity</a>
+</div>
+</div></section>
+
+<section id="build" class="alt"><div class="wrap">
+<h2>Build &amp; ship</h2>
+<p class="intro">Getting a working link in front of people is the step that counts. Here are three routes, including one for when you have no cloud credits.</p>
+<div class="grid">
+<div class="card"><h3>Google AI Studio Build mode</h3><p>Describe an app in plain language and Build mode turns it into a full-stack web or Android app powered by Gemini, ready to publish to Cloud Run.</p><div class="links"><a href="https://aistudio.google.com/docs/aistudio-build-mode" target="_blank" rel="noopener noreferrer">Build mode guide</a></div></div>
+<div class="card"><h3>Cloud Run Starter Tier</h3><p>Google's codelab says a Starter Tier account can deploy up to two full-stack apps in one region at no cost, without setting up a billing account.</p><div class="links"><a href="https://codelabs.developers.google.com/deploy-from-aistudio-to-run" target="_blank" rel="noopener noreferrer">How the deploy works</a></div></div>
+<div class="card"><h3>No credits? Ship it static</h3><p>A plain HTML, CSS and JavaScript project can go live on Cloudflare Pages by dragging the folder into the dashboard or running one Wrangler command. This hub is built that way.</p><div class="links"><a href="https://developers.cloudflare.com/pages/get-started/direct-upload/" target="_blank" rel="noopener noreferrer">Cloudflare Pages direct upload</a></div></div>
+</div>
+</div></section>
+
+<section id="extend"><div class="wrap">
+<h2>Extend your agents</h2>
+<p class="intro">Agents get more useful when they can reach your tools and data, and when you can build your own.</p>
+<div class="grid">
+<div class="card"><h3>Model Context Protocol (MCP)</h3><p>The open standard for connecting agents to outside tools and data. Start with the official reference servers for files, Git, fetch and memory, then browse the registry for servers from companies and the community.</p><div class="links"><a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer">Reference servers</a><a href="https://modelcontextprotocol.io/examples" target="_blank" rel="noopener noreferrer">Example servers guide</a><a href="https://registry.modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">MCP Registry</a></div></div>
+<div class="card"><h3>Agent Development Kit (ADK)</h3><p>Google's open-source framework for building, debugging and deploying your own agents, with memory and custom tools. Works in Python, TypeScript, Go, Java and Kotlin.</p><div class="links"><a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">ADK documentation</a></div></div>
+</div>
+</div></section>
+
+<section id="worlds" class="alt"><div class="wrap">
+<h2>3D worlds &amp; game scenes</h2>
+<p class="intro">Antigravity agents can now build 3D scenes by driving real 3D tools through MCP. They don't generate 3D models on their own yet; builders asked Google for that on the forum in December 2026.</p>
+<div class="grid">
+<div class="card"><h3>Gemini 4 Argon + Blender</h3><p>In its October 13, 2026 announcement, Google showed Argon in Antigravity turning one image into a finished Blender scene, a multi-building pagoda temple, by driving Blender MCP and critiquing its own renders. A desk racing game was modeled the same way and built in Three.js. Argon in Antigravity is for Google AI Ultra subscribers.</p><div class="links"><a href="https://blog.google/intl/en-in/products/introducing-gemini-4-argon/" target="_blank" rel="noopener noreferrer">Google's Argon announcement</a></div></div>
+<div class="card"><h3>Unity MCP in Antigravity</h3><p>Google's guide connects Unity's own MCP server to Antigravity, using Unity's AI Assistant package. The agent can then run the Unity Editor tools you allow, such as capturing the scene view and writing a visual audit of it.</p><div class="links"><a href="https://developer.android.com/games/engines/unity/unity-mcp-antigravity" target="_blank" rel="noopener noreferrer">Use Antigravity with Unity MCP</a></div></div>
+<div class="card"><h3>Blender MCP setup</h3><p>The community add-on that lets an agent control a running Blender: build objects, set materials and lighting, and pull free assets. It runs any Python the agent writes inside Blender, so save your work first, keep it on your own machine, and turn on its safe mode.</p><p class="note">Community project, not made by Blender or Google</p><div class="links"><a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener noreferrer">MCP for Blender on GitHub</a></div></div>
+</div>
+</div></section>
+
+<section id="community"><div class="wrap">
+<h2>Community &amp; field notes</h2>
+<div class="grid">
+<div class="card"><h3>Google AI Developers Forum</h3><p>The official Antigravity category, for questions, feedback and discussion with other builders and the Google team.</p><div class="links"><a href="https://discuss.ai.google.dev/c/antigravity/64" target="_blank" rel="noopener noreferrer">Antigravity on the forum</a></div></div>
+<div class="card mine"><h3>Agentic Engineering for the Everyday Creator</h3><p>My field note on orchestrating the Antigravity CLI as a builder without a computer-science degree: you bring the vision, the AI brings the syntax. Published June 27, 2026 in the Awareness In Action newsletter on LinkedIn.</p><p class="note">By Timothy Wheels</p><div class="links"><a href="https://www.linkedin.com/pulse/agentic-engineering-everyday-creator-orchestrating-cli-timothy-wheels-ck70e" target="_blank" rel="noopener noreferrer">Read the essay on LinkedIn</a></div></div>
+<div class="card mine"><h3>Sovereign Infrastructure Codelab</h3><p>My three-module codelab on treating your attention like a network you run. Map where it actually goes, move one small service onto hardware you control, then apply the same firewall logic to drop low-value demands at the edge. Every module has a hands-on lab.</p><p class="note">By Timothy Wheels</p><div class="links"><a href="https://github.com/timothywheelspro/antigravity-event-talks-app/blob/main/docs/module-1-awareness.md" target="_blank" rel="noopener noreferrer">Start with Module 1</a><a href="https://github.com/timothywheelspro/antigravity-event-talks-app/tree/main/docs" target="_blank" rel="noopener noreferrer">All three modules</a></div></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<span><b>Curated for the Control Your World community</b> by Timothy Wheels · Contruil</span>
+<span>Links checked December 17 and 18, 2026</span>
+</div></footer>
+
+</body>
+</html>

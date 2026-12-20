@@ -2,7 +2,9 @@
 
 > Everything you need to compress the software development life cycle, build in the agent-first era, and architect your attention. Curated for the **Control Your World** community.
 > 
-> 🌐 **Live Global Portal:** [https://timothywheelspro.github.io/antigravity-event-talks-app/](https://timothywheelspro.github.io/antigravity-event-talks-app/)
+> 🌐 **Live Global Portal:** [https://antigravity.controlyourworld.ltd/](https://antigravity.controlyourworld.ltd/)
+>
+> The old GitHub Pages address (`timothywheelspro.github.io/antigravity-event-talks-app/`) now redirects there. The redirect page is this repo's `index.html`; `styles.css` and `script.js` belong to the retired page and are no longer loaded.
 
 ---
 

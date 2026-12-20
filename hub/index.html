@@ -30,11 +30,12 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 
 nav{border-bottom:1px solid var(--line);background:var(--bg)}
 nav .wrap{display:flex;gap:22px;align-items:center;padding-block:14px;white-space:nowrap}
-nav b{font-family:"Barlow Condensed";font-size:22px;letter-spacing:.02em;margin-right:auto}
+nav b{font-family:"Barlow Condensed";font-size:22px;letter-spacing:.02em;margin-right:auto;flex:none}
 nav b span{color:var(--gold)}
 nav a{color:var(--dim);text-decoration:none;font-weight:500;flex:none}
 nav a:hover{color:var(--ink)}
 @media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+@media(max-width:899px){nav .wrap{flex-wrap:wrap;gap:6px 18px;padding-block:12px}nav b{flex-basis:100%}}
 
 .hero{background:radial-gradient(ellipse at 75% 40%,#2a2410 0,var(--bg) 60%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:56px 48px}

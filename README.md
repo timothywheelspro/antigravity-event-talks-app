@@ -4,7 +4,7 @@
 > 
 > 🌐 **Live Global Portal:** [https://antigravity.controlyourworld.ltd/](https://antigravity.controlyourworld.ltd/)
 >
-> The hub's source is [`hub/index.html`](./hub/index.html). The old GitHub Pages address (`timothywheelspro.github.io/antigravity-event-talks-app/`) now redirects to the live hub. The redirect page is this repo's root `index.html`; `styles.css` and `script.js` belong to the retired page and are no longer loaded.
+> The hub's source is [`hub/index.html`](./hub/index.html). The old GitHub Pages address (`timothywheelspro.github.io/antigravity-event-talks-app/`) now redirects to the live hub. The redirect page is this repo's root `index.html`.
 
 ---
 
@@ -12,7 +12,7 @@
 
 This repository houses two integrated projects:
 
-1. **Antigravity & Vibe Coding Resource Hub**: A standalone, cyberpunk-themed static portal (`index.html`, `styles.css`, `script.js`) showcasing core tooling across the agentic engineering landscape—including Google Antigravity, Model Context Protocol (MCP), Agent Development Kit (ADK), Google AI Studio, and Sovereign Infrastructure.
+1. **Antigravity Resource Hub**: A single self-contained page ([`hub/index.html`](./hub/index.html)) served at [`antigravity.controlyourworld.ltd`](https://antigravity.controlyourworld.ltd/), covering what Google Antigravity is, a six-step learning path of Google Antigravity codelabs, what's new, build & ship options (Google AI Studio, Cloud Run Starter Tier, Cloudflare Pages), extending agents with Model Context Protocol (MCP) and Agent Development Kit (ADK), 3D worlds & game scenes (Blender and Unity MCP), and community & field notes.
 2. **Sovereign Infrastructure Codelab**: A structured, 3-part educational curriculum located in [`docs/`](./docs) powered by **VitePress**, teaching engineers how to treat cognitive attention with the exact same architectural rigor as network infrastructure.
 
 ---
@@ -43,8 +43,6 @@ The codelab lessons and hands-on exercises are located in the [`docs/`](./docs) 
 ├── hub/
 │   └── index.html             # Antigravity Resource Hub (live at antigravity.controlyourworld.ltd)
 ├── index.html                 # GitHub Pages redirect to the live hub
-├── styles.css                 # Retired page styling (no longer loaded)
-├── script.js                  # Retired page script (no longer loaded)
 ├── _config.yml                # Keeps hub/ out of the GitHub Pages build
 ├── package.json               # Node dependencies & scripts for VitePress
 ├── docs/                      # Sovereign Infrastructure Codelab

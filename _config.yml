@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll) settings for this repo.
+# hub/ holds the source of the Antigravity Resource Hub, which is served by a
+# Cloudflare Worker at antigravity.controlyourworld.ltd. Keep it out of the
+# Pages build so github.io never serves a second copy.
+exclude:
+  - hub/

@@ -4,7 +4,7 @@
 > 
 > 🌐 **Live Global Portal:** [https://antigravity.controlyourworld.ltd/](https://antigravity.controlyourworld.ltd/)
 >
-> The old GitHub Pages address (`timothywheelspro.github.io/antigravity-event-talks-app/`) now redirects there. The redirect page is this repo's `index.html`; `styles.css` and `script.js` belong to the retired page and are no longer loaded.
+> The hub's source is [`hub/index.html`](./hub/index.html). The old GitHub Pages address (`timothywheelspro.github.io/antigravity-event-talks-app/`) now redirects to the live hub. The redirect page is this repo's root `index.html`; `styles.css` and `script.js` belong to the retired page and are no longer loaded.
 
 ---
 
@@ -40,9 +40,12 @@ The codelab lessons and hands-on exercises are located in the [`docs/`](./docs) 
 ## Repository Structure
 
 ```text
-├── index.html                 # Antigravity & Vibe Coding Resource Hub landing page
-├── styles.css                 # Cyberpunk / glowing dark theme styling
-├── script.js                  # Frontend interactions
+├── hub/
+│   └── index.html             # Antigravity Resource Hub (live at antigravity.controlyourworld.ltd)
+├── index.html                 # GitHub Pages redirect to the live hub
+├── styles.css                 # Retired page styling (no longer loaded)
+├── script.js                  # Retired page script (no longer loaded)
+├── _config.yml                # Keeps hub/ out of the GitHub Pages build
 ├── package.json               # Node dependencies & scripts for VitePress
 ├── docs/                      # Sovereign Infrastructure Codelab
 │   ├── index.md               # Codelab introduction & feature cards
@@ -58,14 +61,21 @@ The codelab lessons and hands-on exercises are located in the [`docs/`](./docs) 
 
 ## Getting Started Locally
 
-### 1. View the Resource Hub
-You can open `index.html` directly in your browser, or spin up a quick local web server:
+### 1. View and deploy the Resource Hub
+The hub is one self-contained file, `hub/index.html`, with its CSS inline. Preview it with a local web server:
 
 ```bash
-# From repository root
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory hub
 ```
 Then visit `http://localhost:8000`.
+
+It's served by the `antigravity-resource-hub` Cloudflare Worker (static assets only) at `antigravity.controlyourworld.ltd`. To publish a change:
+
+1. Edit and commit `hub/index.html` here. Each commit is a version; `git log -- hub/index.html` is the history.
+2. In the Cloudflare dashboard, open **Workers & Pages → antigravity-resource-hub → New deployment**, upload `hub/index.html`, and click **Deploy**.
+3. To roll back, use **Deployments** in the dashboard, or redeploy an earlier commit's file.
+
+GitHub Pages does not publish `hub/` (see `_config.yml`), so the Worker stays the only public copy.
 
 ### 2. Run the Sovereign Infrastructure Codelab (VitePress)
 To launch the interactive documentation site:
